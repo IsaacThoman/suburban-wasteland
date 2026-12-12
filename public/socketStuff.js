@@ -85,8 +85,10 @@ function gotPlayerData(msg){
             playerCount++;
 
     for(let i = 0; i<remotePlayers.length; i++)
-        if(remotePlayers[i]!=null && remotePlayers[i]['playerNum']==localPlayer.playerNum)
+        if(remotePlayers[i]!=null && remotePlayers[i]['playerNum']==localPlayer.playerNum){
+            localPlayer.isACactus = remotePlayers[i].isACactus;
             remotePlayers[i] = null; //removes you from the list of remote players
+        }
 }
 
 function requestTeamAssign(){
